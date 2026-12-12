@@ -1,0 +1,16 @@
+student_id,full_name,class_name,attendance,midterm,final_exam
+SV001,Sinh viên 01,Lớp A,9.0,8.0,8.5
+SV002,Sinh viên 02,Lớp A,8.5,7.0,7.5
+SV003,Sinh viên 03,Lớp A,7.0,5.5,6.0
+SV004,Sinh viên 04,Lớp A,6.0,4.0,4.5
+SV005,Sinh viên 05,Lớp A,9.5,9.0,9.5
+SV006,Sinh viên 06,Lớp B,8.0,6.5,7.0
+SV007,Sinh viên 07,Lớp B,9.0,8.5,8.0
+SV008,Sinh viên 08,Lớp B,5.0,3.5,4.0
+SV009,Sinh viên 09,Lớp B,,7.5,8.0
+SV010,Sinh viên 10,Lớp B,8.5,,6.5
+SV011,Sinh viên 11,Lớp C,7.5,6.0,5.5
+SV012,Sinh viên 12,Lớp C,9.5,9.2,9.0
+SV013,Sinh viên 13,Lớp C,6.5,5.0,4.8
+SV014,Sinh viên 14,Lớp C,8.0,7.8,8.2
+SV015,Sinh viên 15,Lớp C,7.0,6.2,6.8
