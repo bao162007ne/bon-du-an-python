@@ -4,7 +4,7 @@ services:
   runtime: python
   plan: free
   region: singapore
-  rootDir: da1_clt_video_web
+  rootDir: 4_website_render_ready/da1_clt_video_web
   buildCommand: pip install -r requirements.txt
   startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
   healthCheckPath: /health
@@ -14,7 +14,7 @@ services:
   runtime: python
   plan: free
   region: singapore
-  rootDir: da2_student_score_dashboard
+  rootDir: 4_website_render_ready/da2_student_score_dashboard
   buildCommand: pip install -r requirements.txt
   startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
   healthCheckPath: /health
@@ -24,7 +24,7 @@ services:
   runtime: python
   plan: free
   region: singapore
-  rootDir: da3_linear_regression_practice
+  rootDir: 4_website_render_ready/da3_linear_regression_practice
   buildCommand: pip install -r requirements-render.txt && python train_model.py
   startCommand: uvicorn local_web:app --host 0.0.0.0 --port $PORT
   healthCheckPath: /health
@@ -34,7 +34,7 @@ services:
   runtime: python
   plan: free
   region: singapore
-  rootDir: da4_csv_mini_dashboard
+  rootDir: 4_website_render_ready/da4_csv_mini_dashboard
   buildCommand: pip install -r requirements-render.txt
   startCommand: uvicorn local_web:app --host 0.0.0.0 --port $PORT
   healthCheckPath: /health
