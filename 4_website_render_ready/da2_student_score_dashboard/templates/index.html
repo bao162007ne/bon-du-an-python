@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Điểm Sinh Viên</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container flex-between">
+      <div>
+        <h1>Dashboard Kết Quả Học Tập</h1>
+        <p>Phân tích điểm số theo lớp bằng Pandas, Seaborn & Plotly</p>
+      </div>
+      <form method="get" action="/" class="filter-form">
+        <label for="class_name">Chọn lớp:</label>
+        <select name="class_name" id="class_name" onchange="this.form.submit()">
+          <option value="ALL" {% if selected_class == 'ALL' %}selected{% endif %}>Tất cả các lớp</option>
+          {% for cls in classes %}
+          <option value="{{ cls }}" {% if selected_class == cls %}selected{% endif %}>{{ cls }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span>Tổng sinh viên</span>
+        <strong>{{ summary.total_students }}</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Điểm trung bình</span>
+        <strong>{{ summary.avg_score }}</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Tỷ lệ đạt (≥ 5.0)</span>
+        <strong>{{ summary.pass_rate }}%</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Điểm cao nhất</span>
+        <strong>{{ summary.max_score }}</strong>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <div class="card">
+        <img src="data:image/png;base64,{{ hist_b64 }}" alt="Biểu đồ phân phối điểm" class="chart-img">
+      </div>
+      <div class="card">
+        {{ plotly_html | safe }}
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <h2>Bảng điểm chi tiết</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã SV</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Chuyên cần</th>
+              <th>Giữa kỳ</th>
+              <th>Cuối kỳ</th>
+              <th>Tổng kết</th>
+              <th>Xếp loại</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in students %}
+            <tr>
+              <td>{{ s.student_id }}</td>
+              <td>{{ s.full_name }}</td>
+              <td>{{ s.class_name }}</td>
+              <td>{{ s.attendance }}</td>
+              <td>{{ s.midterm }}</td>
+              <td>{{ s.final_exam }}</td>
+              <td><strong>{{ s.total_score }}</strong></td>
+              <td><span class="badge">{{ s.rank }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
